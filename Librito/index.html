@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Feliz Cumpleaños 🕷️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #b11226, #0b1c2d);
+      color: #fff;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    h1, h2 {
+      text-shadow: 0 0 10px rgba(255,255,255,0.4);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 30px 20px;
+    }
+
+    /* LOGIN */
+    #login {
+      margin-top: 80px;
+    }
+
+    .lock {
+      font-size: 4rem;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+      width: 220px;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      border-radius: 25px;
+      border: none;
+      background: #1e90ff;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #63b3ff;
+    }
+
+    /* MODULOS */
+    #contenido {
+      display: none;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.4);
+      border-radius: 20px;
+      padding: 25px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .modulo {
+      display: none;
+      margin-top: 30px;
+      background: rgba(0,0,0,0.4);
+      padding: 30px;
+      border-radius: 20px;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 15px;
+    }
+
+    audio {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    /* REPRODUCTOR ESTILO SPOTIFY */
+    .reproductor {
+      background: linear-gradient(135deg, #1db954 0%, #191414 100%);
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 600px;
+      margin: 20px auto;
+    }
+
+    .cancion-actual {
+      text-align: center;
+      margin-bottom: 20px;
+      background: rgba(0,0,0,0.3);
+      padding: 30px;
+      border-radius: 15px;
+    }
+
+    .album-art {
+      font-size: 5rem;
+      margin-bottom: 15px;
+      animation: rotar 10s linear infinite;
+    }
+
+    @keyframes rotar {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    #titulo-cancion {
+      font-size: 24px;
+      margin: 10px 0 5px 0;
+      color: #fff;
+    }
+
+    #artista-cancion {
+      font-size: 16px;
+      color: #b3b3b3;
+      margin: 0;
+    }
+
+    #audio-player {
+      width: 100%;
+      margin: 20px 0;
+    }
+
+    .video-container {
+      width: 100%;
+      margin: 20px 0;
+      border-radius: 15px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .video-container iframe {
+      border-radius: 15px;
+    }
+
+    .playlist {
+      background: rgba(0,0,0,0.2);
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .playlist h3 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      color: #1db954;
+    }
+
+    .cancion-item {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      margin: 8px 0;
+      background: rgba(255,255,255,0.05);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .cancion-item:hover {
+      background: rgba(29, 185, 84, 0.2);
+      transform: translateX(5px);
+    }
+
+    .cancion-item.activa {
+      background: rgba(29, 185, 84, 0.3);
+      border-left: 3px solid #1db954;
+    }
+
+    .cancion-item .numero {
+      font-size: 18px;
+      font-weight: bold;
+      color: #b3b3b3;
+      margin-right: 15px;
+      min-width: 25px;
+    }
+
+    .cancion-item .info {
+      flex: 1;
+      text-align: left;
+    }
+
+    .cancion-item .titulo-item {
+      font-weight: bold;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .cancion-item .artista-item {
+      font-size: 14px;
+      color: #b3b3b3;
+      margin-top: 3px;
+    }
+
+    .cancion-item .duracion,
+    .cancion-item .play-icon {
+      color: #1db954;
+      font-size: 20px;
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .galeria img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .galeria img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .spiderman-principal {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .spiderman-principal img {
+      width: 250px;
+      max-width: 90%;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(255,0,0,0.6);
+    }
+
+    .btn-video {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #e63946;
+      color: white;
+      text-decoration: none;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .btn-video:hover {
+      background: #ff4757;
+    }
+
+    .foto-frase {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      cursor: pointer;
+      animation: flotar 3s ease-in-out infinite;
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0); }
+    }
+
+    .foto-frase img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .frase {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 15px;
+      font-size: 15px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      border-radius: 15px;
+    }
+
+    .foto-frase.activa .frase {
+      opacity: 1;
+    }
+
+    .contenedor-frases {
+      background: #fff;
+      color: #333;
+      border-left: 5px solid #8b5cf6;
+      padding: 30px;
+      max-width: 500px;
+      margin: 20px auto;
+      font-size: 20px;
+      font-style: italic;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .controles {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .controles button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      background: #8b5cf6;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .controles button:hover {
+      background: #6d28d9;
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      background: rgba(0,0,0,0.3);
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+  <div id="login" class="container">
+    <div class="lock">🔒</div>
+    <h1>Contenido protegido</h1>
+    <p>Ingresa el código secreto 🕷️</p>
+    <input type="password" id="codigo" placeholder="Código" />
+    <br>
+    <button onclick="entrar()">Entrar</button>
+  </div>
+
+  <!-- CONTENIDO -->
+  <div id="contenido" class="container">
+    <h1>🕷️ Feliz Cumpleaños 🕷️</h1>
+    <h2>Bienvenida a tu sorpresa especial 💖</h2>
+
+    <div class="menu">
+      <div class="card" onclick="mostrar('fotos')">📸 Fotos</div>
+      <div class="card" onclick="mostrar('frases')">💌 Frases</div>
+      <div class="card" onclick="mostrar('spiderman')">🕸️ Spider‑Man</div>
+      <div class="card" onclick="mostrar('musica')">🎵 Música</div>
+    </div>
+
+    <!-- MODULO FOTOS -->
+    <div id="fotos" class="modulo">
+      <h2>🕷️ Momentos Especiales</h2>
+      <p>Tu héroe favorito ❤️</p>
+
+      <div class="spiderman-principal">
+        <img src="img/spiderman.jpg" alt="Spider-Man">
+      </div>
+
+      <div class="galeria">
+        <div class="foto-frase" onclick="toggleFrase(this)">
+          <img src="img/foto2.jpg">
+          <div class="frase">🕷️ No es solo tu cumpleaños, es el día en que el mundo se volvió un poco mejor</div>
+        </div>
+
+        <div class="foto-frase" onclick="toggleFrase(this)">
+          <img src="img/foto4.jpg">
+          <div class="frase">🎮 Gracias por existir y por ser tan especial para mí. Feliz cumpleaños.</div>
+        </div>
+
+        <div class="foto-frase" onclick="toggleFrase(this)">
+          <img src="img/foto5.jpg">
+          <div class="frase">❤️ Que Dios cuide cada paso que des y bendiga todos tus sueños.</div>
+        </div>
+
+        <div class="foto-frase" onclick="toggleFrase(this)">
+          <img src="img/foto6.jpg">
+          <div class="frase">🕸️ Hoy celebro tu vida, tu esencia y todo lo bonito que eres.</div>
+        </div>
+
+        <div class="foto-frase" onclick="toggleFrase(this)">
+          <img src="img/foto7.jpg">
+          <div class="frase">🕷️ Tu sonrisa es mi regalo favorito. Feliz cumpleaños.</div>
+        </div>
+      </div>
+
+      <a href="https://youtu.be/ApXoWvfEYVU" 
+         target="_blank" 
+         class="btn-video">
+         ▶️ Ver aquí
+      </a>
+    </div>
+
+    <!-- MODULO FRASES -->
+    <div id="frases" class="modulo">
+      <h2>📚 Frases para ti</h2>
+
+      <div class="contenedor-frases">
+        <p id="frase-activa">Eres una persona increíble y muy especial.</p>
+      </div>
+
+      <div class="controles">
+        <button onclick="fraseAnterior()">⬅ Anterior</button>
+        <button onclick="fraseSiguiente()">Siguiente ➡</button>
+      </div>
+    </div>
+
+    <!-- MODULO SPIDERMAN -->
+    <div id="spiderman" class="modulo">
+      <h2>🕸️ Tu héroe favorito</h2>
+        <img src="img/foto3.jpg">
+      <p>Con un gran corazón, vienen grandes historias ✨</p>
+    </div>
+
+    <!-- MODULO MUSICA -->
+    <div id="musica" class="modulo">
+      <h2>🎵 Tu Playlist Especial</h2>
+      <p>Canciones seleccionadas para ti 🎂</p>
+      
+      <div class="reproductor">
+        <div class="cancion-actual">
+          <div class="album-art">🎸</div>
+          <h3 id="titulo-cancion">Haz clic en una canción</h3>
+          <p id="artista-cancion">Se abrirá en YouTube</p>
+        </div>
+        
+        <div class="playlist">
+          <h3>📀 Playlist</h3>
+          
+          <a href="https://youtu.be/mfhIs1lABqg?si=sa_VKkJSb33Z9FRl" target="_blank" class="cancion-item">
+            <span class="numero">1</span>
+            <div class="info">
+              <div class="titulo-item">Buscándote</div>
+              <div class="artista-item">Siddhartha</div>
+            </div>
+            <span class="play-icon">▶️</span>
+          </a>
+          
+          <a href="https://youtu.be/-BjZmE2gtdo?si=ym9O89poxXhmEEw6" target="_blank" class="cancion-item">
+            <span class="numero">2</span>
+            <div class="info">
+              <div class="titulo-item"> Lover</div>
+              <div class="artista-item">Taylor Swift </div>
+            </div>
+            <span class="play-icon">▶️</span>
+          </a>
+          
+          <a href="https://youtu.be/HKBNJHmJ1K0?si=sLYvgjy81gMag1Ij" target="_blank" class="cancion-item">
+            <span class="numero">3</span>
+            <div class="info">
+              <div class="titulo-item"> Look After You</div>
+              <div class="artista-item">The Fray</div>
+            </div>
+            <span class="play-icon">▶️</span>
+          </a>
+          
+          <a href="https://youtu.be/fHI8X4OXluQ" target="_blank" class="cancion-item">
+            <span class="numero">4</span>
+            <div class="info">
+              <div class="titulo-item">Blinding Lights</div>
+              <div class="artista-item">The Weeknd</div>
+            </div>
+            <span class="play-icon">▶️</span>
+          </a>
+          
+          <a href="https://youtu.be/Vte_kf5CSSM?si=6SNzOyr-VPmPnv4N" target="_blank" class="cancion-item">
+            <span class="numero">5</span>
+            <div class="info">
+              <div class="titulo-item">Yellow</div>
+              <div class="artista-item">Coldplay</div>
+            </div>
+            <span class="play-icon">▶️</span>
+          </a>
+
+          <a href="https://youtu.be/njfP9r1PCeU?si=YCL2jCXpZ56DiyJF" target="_blank" class="cancion-item">
+            <span class="numero">6</span>
+            <div class="info">
+              <div class="titulo-item">Morfina</div>
+              <div class="artista-item">HUMBE</div>
+            </div>
+            <span class="play-icon">▶️</span>
+          </a>
+
+          <a href="https://youtu.be/dkHE3B3R2rk?si=_VIFyESJyDAOf1L7" target="_blank" class="cancion-item">
+            <span class="numero">7</span>
+            <div class="info">
+              <div class="titulo-item">Amor de Cine</div>
+              <div class="artista-item">HUMBE</div>
+            </div>
+            <span class="play-icon">▶️</span>
+          </a>
+
+          <a href="https://youtu.be/2SgRuPv4NXw?si=A_fdFB0W2EgOeaLZ" target="_blank" class="cancion-item">
+            <span class="numero">8</span>
+            <div class="info">
+              <div class="titulo-item">Ser Parte</div>
+              <div class="artista-item">Siddhartha</div>
+            </div>
+            <span class="play-icon">▶️</span>
+          </a>
+
+          <a href="https://youtu.be/spdVRX5kXfU?si=iAc8YrzIKzL2W-44" target="_blank" class="cancion-item">
+            <span class="numero">9</span>
+            <div class="info">
+              <div class="titulo-item">Paraíso Lunar</div>
+              <div class="artista-item">Siddhartha</div>
+            </div>
+            <span class="play-icon">▶️</span>
+          </a>
+
+          <a href="https://youtu.be/kYLap5XRqIY?si=yQhMcKs5p0gwjHIw" target="_blank" class="cancion-item">
+            <span class="numero">10</span>
+            <div class="info">
+              <div class="titulo-item">Únicos</div>
+              <div class="artista-item">Siddhartha</div>
+            </div>
+            <span class="play-icon">▶️</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Hecho con cariño 💙 | Tu Spider‑Man personal
+  </footer>
+
+  <script>
+    const CLAVE = "1601";
+
+    // Array de frases
+    const frases = [
+      "Eres una persona increíble y muy especial.",
+      "Tu sonrisa ilumina el mundo como Spider-Man ilumina Nueva York.",
+      "Cada día contigo es una aventura asombrosa.",
+      "Tienes un corazón de héroe, noble y valiente.",
+      "Eres más fuerte de lo que crees, recuérdalo siempre.",
+      "Tu bondad inspira a quienes te rodean.",
+      "Que este año esté lleno de aventuras increíbles.",
+      "Eres única y especial, nunca lo olvides.",
+      "Con gran corazón, vienen grandes alegrías.",
+      "Rompe mi corazón pero no te vayas, nunca lo hagas.― Flor M. Salvador, Bulevard",
+      "Quién dijo que después de la tormenta hay sol, cuando puede haber un rayo.―Flor M. Salvador, Bulevard",
+      
+    ];
+
+    let indiceActual = 0;
+
+    // Función para las frases del módulo de frases
+    function actualizarFrase() {
+      document.getElementById('frase-activa').textContent = frases[indiceActual];
+    }
+
+    function fraseSiguiente() {
+      indiceActual = (indiceActual + 1) % frases.length;
+      actualizarFrase();
+    }
+
+    function fraseAnterior() {
+      indiceActual = (indiceActual - 1 + frases.length) % frases.length;
+      actualizarFrase();
+    }
+
+    // Función para mostrar/ocultar frases en las fotos
+    function toggleFrase(elemento) {
+      elemento.classList.toggle("activa");
+    }
+
+    function entrar() {
+      const valor = document.getElementById('codigo').value;
+      if (valor === CLAVE) {
+        document.getElementById('login').style.display = 'none';
+        document.getElementById('contenido').style.display = 'block';
+      } else {
+        alert('❌ Código incorrecto');
+      }
+    }
+
+    function mostrar(id) {
+      const modulos = document.querySelectorAll('.modulo');
+      modulos.forEach(m => m.style.display = 'none');
+      document.getElementById(id).style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
